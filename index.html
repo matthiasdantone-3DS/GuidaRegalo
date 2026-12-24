@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guida Regalo - Trova il regalo perfetto</title>
+  <meta name="description" content="Guida regalo personalizzata per profilo: viaggiatore, studente, sportivo, cuoco, musicista. Prodotti concreti, fascia di prezzo e motivo della scelta." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="topbar">
+        <div>
+          <h1>🎁 Guida Regalo</h1>
+          <p class="sub">Trova il regalo perfetto in base al tipo di persona</p>
+        </div>
+        <div class="header-actions">
+          <span id="user-badge" style="display:none; align-self:center; font-weight:600;"></span>
+          <button id="btn-account" class="btn ghost">Account</button>
+          <button id="btn-logout" class="btn ghost" style="display:none;">Esci</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Scegli il profilo, scopri i prodotti</h2>
+      <p>Clicca su un tipo di persona per vedere prodotti concreti, fascia di prezzo e motivo della scelta.</p>
+      <p style="margin-top:6px; font-size:0.85rem;">App per Matthias Dantone · Istituto Tecnico Buonarroti, Trento</p>
+    </section>
+
+    <section id="profiles" class="profiles"></section>
+
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Cerca prodotto o motivo..." />
+      <select id="price-filter">
+        <option value="all">Tutte le fasce</option>
+        <option value="low">Fino a 20 €</option>
+        <option value="mid">20-50 €</option>
+        <option value="high">50-100 €</option>
+        <option value="top">Oltre 100 €</option>
+      </select>
+      <span class="count" id="count"></span>
+    </div>
+
+    <section id="product-grid" class="grid"></section>
+
+    <h3 class="section-title">♥ I tuoi preferiti</h3>
+    <div id="favorites-list" class="favorites-list"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Guida Regalo · Dati salvati nel browser (localStorage). Password salvate solo come hash bcrypt.
+    </div>
+  </footer>
+
+  <div id="modal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="auth-title">Accedi</h3>
+      <div class="tabs">
+        <button id="tab-login" class="tab active">Accedi</button>
+        <button id="tab-register" class="tab">Registrati</button>
+      </div>
+      <form id="auth-form">
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" type="text" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required />
+        </div>
+        <div class="actions">
+          <button type="button" id="modal-close" class="btn">Annulla</button>
+          <button type="submit" id="auth-submit" class="btn primary">Accedi</button>
+        </div>
+        <div id="auth-msg" class="msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="vendor/bcrypt.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
